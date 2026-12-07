@@ -36,3 +36,5 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}img,video{max-width:100
 }
 @media(max-width:359px){.page-nav span{font-size:10px}.category-nav button{font-size:17px}.report-entry h3{font-size:27px}.campus-heading h2{font-size:28px}.work-dialog-toolbar{padding-left:12px;padding-right:12px}.work-dialog-toolbar>div{gap:10px}#work-dialog button{font-size:12px}.coding-intro h2{font-size:29px}}
 @media(min-width:768px) and (max-width:1024px){.page-hero{min-height:0;padding:64px 0 56px}.page-hero h1{margin:0 0 24px}.page-hero p{margin:0}.content-section{padding:50px 0}}
+
+.photo-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}.photo-gallery .work-image{width:100%;background:transparent}.photo-gallery img{display:block;width:100%;height:auto;object-fit:contain}.photo-gallery .work-image:first-child{grid-row:span 2}@media(max-width:767px){.photo-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo-gallery .work-image:first-child{grid-row:auto}}
