@@ -1,10 +1,10 @@
 const toc=document.querySelector('.toc');
-if(matchMedia('(max-width:700px)').matches)toc.open=false;
+if(matchMedia('(max-width:767px)').matches)toc.open=false;
 const links=[...document.querySelectorAll('.toc a')];
 links.forEach(link=>link.addEventListener('click',event=>{
   event.preventDefault();const target=document.getElementById(link.dataset.section);
   if(!target)return;
-  if(matchMedia('(max-width:700px)').matches)toc.open=false;
+  if(matchMedia('(max-width:767px)').matches)toc.open=false;
   history.replaceState(null,'',`#${target.id}`);
   target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'start'});
   target.focus({preventScroll:true});

@@ -86,3 +86,20 @@ body.paused .silver-charm{animation-play-state:paused}
 @media(max-width:699px){.page-hero h1{flex-direction:row;align-items:baseline;gap:18px;font-size:clamp(28px,8.8vw,56px)}.page-hero h1 .page-number{font-size:clamp(64px,17vw,110px)}.page-hero h1 .page-title{line-height:1.2}}
 
 .page-hero h1{gap:0}.page-hero h1 .page-number{font-size:1em;line-height:1.2;letter-spacing:inherit}.page-hero h1 .page-title{font-size:1em;line-height:1.2}
+
+/* Keep the four original directory cards in view on narrow and short phones. */
+@media(max-width:699px){
+ #home{height:100svh;min-height:540px}.scene{width:min(380px,88vw);margin-top:0}
+ .scene.open .paper{width:clamp(118px,36vw,142px);height:clamp(154px,45vw,176px);padding:14px}
+ .scene .paper:nth-child(1){--x:-20vw;--y:-220px}.scene .paper:nth-child(2){--x:20vw;--y:-220px}.scene .paper:nth-child(3){--x:-20vw;--y:-30px}.scene .paper:nth-child(4){--x:20vw;--y:-30px}
+ .scene .paper strong{font-size:clamp(21px,6vw,24px)}.scene .paper-number{font-size:clamp(46px,14vw,55px)}.scene .paper .paper-foot{font-size:8px;letter-spacing:-.3px;gap:4px}
+ .scene.open .paper:hover{transform:translate(calc(-50% + var(--x)),var(--y)) rotate(var(--r))}
+ .prompt{bottom:calc(15svh + env(safe-area-inset-bottom));max-width:90%;font-size:14px}.prompt button{font-size:14px;min-height:44px}.scene.open~.prompt{bottom:calc(6svh + env(safe-area-inset-bottom))}
+ .page-hero h1{font-size:clamp(31px,8.6vw,44px);flex-direction:row;gap:0}.page-hero h1 .page-title{white-space:normal}.page-hero h1 .page-number{flex-shrink:0}
+}
+@media(max-width:699px) and (max-height:700px){
+ .scene{width:min(330px,80vw)}.scene .paper:nth-child(1),.scene .paper:nth-child(2){--y:-180px}.scene .paper:nth-child(3),.scene .paper:nth-child(4){--y:-10px}
+ .scene.open .paper{height:154px;width:clamp(118px,34vw,134px);padding:13px}.scene.open .folder-back,.scene.open .folder,.scene.open .ephemera,.scene.open .folder-accessories,.scene.open .paper-clip{transform:translateY(100px) scale(.55)}
+ .scene.open~.prompt{bottom:calc(14px + env(safe-area-inset-bottom))}.scene.open~.prompt .spark{display:none}.scene.open~.prompt p{margin:8px 0}.home-footer{display:none}
+}
+@media(max-height:500px) and (orientation:landscape){#home{height:620px;min-height:620px}.scene{width:320px;margin-top:0}.prompt{bottom:40px}.scene.open~.prompt{bottom:20px}.scene.open .paper{width:142px;height:176px}.scene .paper:nth-child(1){--x:-78px;--y:-210px;--r:-8deg}.scene .paper:nth-child(2){--x:78px;--y:-210px;--r:8deg}.scene .paper:nth-child(3){--x:-78px;--y:-20px;--r:-5deg}.scene .paper:nth-child(4){--x:78px;--y:-20px;--r:5deg}.home-footer{display:none}.page-hero{min-height:0;padding:30px 0}.scene.open .folder-back,.scene.open .folder,.scene.open .ephemera,.scene.open .folder-accessories,.scene.open .paper-clip{transform:translateY(120px) scale(.55)}}
