@@ -1,0 +1,290 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>洗猪产品需求文档（PRD） — 作品集</title><meta name="description" content="洗猪小游戏的产品目标、功能需求、验收标准、交互与埋点设计。"><link rel="stylesheet" href="reports-report.css?v=20261213-product1"></head><body><a class="skip" href="#report-body">跳至文档正文</a><header class="report-header"><a href="./#coding">返回洗猪项目</a><span>产品需求文档</span><a href="portfolio.pdf">完整 PDF</a></header><main><section class="report-intro"><p class="report-kind">编程项目 / 洗猪</p><h1>洗猪产品需求文档</h1><p class="report-subtitle">功能需求、验收标准与埋点设计</p></section><div class="report-layout"><aside class="report-aside"><details class="toc" open><summary>文档目录</summary><nav aria-label="文档目录"><a href="#section-1" class="toc-depth-3" data-section="section-1">1. 项目概述</a><a href="#section-2" class="toc-depth-4" data-section="section-2">1.1 产品背景</a><a href="#section-3" class="toc-depth-4" data-section="section-3">1.2 产品目标</a><a href="#section-4" class="toc-depth-4" data-section="section-4">1.3 目标用户</a><a href="#section-5" class="toc-depth-3" data-section="section-5">2. 产品功能需求</a><a href="#section-6" class="toc-depth-4" data-section="section-6">2.1 开始与环节切换</a><a href="#section-7" class="toc-depth-5" data-section="section-7">2.1.1 首页开局</a><a href="#section-8" class="toc-depth-5" data-section="section-8">2.1.2 环节切换</a><a href="#section-9" class="toc-depth-4" data-section="section-9">2.2 浸泡与清洗</a><a href="#section-10" class="toc-depth-5" data-section="section-10">2.2.1 浸泡裹泥</a><a href="#section-11" class="toc-depth-5" data-section="section-11">2.2.2 使用道具清洗</a><a href="#section-12" class="toc-depth-5" data-section="section-12">2.2.3 查看不同部位</a><a href="#section-13" class="toc-depth-4" data-section="section-13">2.3 动物互动</a><a href="#section-14" class="toc-depth-5" data-section="section-14">2.3.1 戳揉与反馈</a><a href="#section-15" class="toc-depth-5" data-section="section-15">2.3.2 不满与离场</a><a href="#section-16" class="toc-depth-4" data-section="section-16">2.4 送客与评价</a><a href="#section-17" class="toc-depth-5" data-section="section-17">2.4.1 送客评分</a><a href="#section-18" class="toc-depth-5" data-section="section-18">2.4.2 留存与再接待</a><a href="#section-19" class="toc-depth-3" data-section="section-19">3. 产品原型设计</a><a href="#section-20" class="toc-depth-4" data-section="section-20">产品结构图</a><a href="#section-21" class="toc-depth-4" data-section="section-21">3.1 首页</a><a href="#section-22" class="toc-depth-4" data-section="section-22">3.2 游戏界面</a><a href="#section-23" class="toc-depth-4" data-section="section-23">3.3 评价界面</a><a href="#section-24" class="toc-depth-3" data-section="section-24">4. 用户体验需求</a><a href="#section-25" class="toc-depth-4" data-section="section-25">4.1 易用性</a><a href="#section-26" class="toc-depth-4" data-section="section-26">4.2 操作反馈</a><a href="#section-27" class="toc-depth-4" data-section="section-27">4.3 手机使用</a><a href="#section-28" class="toc-depth-3" data-section="section-28">5. 技术埋点需求</a><a href="#section-29" class="toc-depth-4" data-section="section-29">5.1 记录目标</a><a href="#section-30" class="toc-depth-4" data-section="section-30">5.2 事件清单</a><a href="#section-31" class="toc-depth-4" data-section="section-31">5.3 记录规则与验收标准</a><a href="#section-32" class="toc-depth-4" data-section="section-32">5.4 重点观察指标</a></nav></details></aside><article class="report-body" id="report-body"><blockquote>
+<p>文档版本：v0.2｜更新日期：2026-11-20<br>本文说明猪版的产品需求。埋点为待接入需求，不代表已经实现。</p>
+</blockquote>
+<h3 id="section-1" tabindex="-1">1. 项目概述</h3>
+<h4 id="section-2" tabindex="-1">1.1 产品背景</h4>
+<p>用户希望在休息、等候等碎片时间里轻松玩一会儿。「洗猪」通过给猪浸泡、洗澡和戳揉，让用户获得直观、有趣的解压体验。</p>
+<h4 id="section-3" tabindex="-1">1.2 产品目标</h4>
+<ul>
+<li><strong>容易上手</strong>：进入游戏后，摸摸猪就能开始。</li>
+<li><strong>操作解压</strong>：冲洗、擦洗和戳揉都有看得见的反馈。</li>
+<li><strong>愿意再玩</strong>：通过不同道具、猪的反应和洗澡点评，鼓励再次接待。</li>
+<li><strong>了解体验</strong>：记录关键操作，发现用户在哪一步离开、喜欢哪些玩法。</li>
+</ul>
+<h4 id="section-4" tabindex="-1">1.3 目标用户</h4>
+<ul>
+<li><strong>主要用户</strong>：喜欢动物互动、清洁和解压小游戏的用户。</li>
+<li><strong>使用场景</strong>：休息、等候、睡前等短时空闲场景。</li>
+<li><strong>本版范围</strong>：一只猪、一个场景，包含浸泡、清洗、戳揉与送客评价。更多动物、成长和付费玩法暂不纳入。</li>
+</ul>
+<h3 id="section-5" tabindex="-1">2. 产品功能需求</h3>
+<h4 id="section-6" tabindex="-1">2.1 开始与环节切换</h4>
+<h5 id="section-7" tabindex="-1">2.1.1 首页开局</h5>
+<ul>
+<li><strong>用户故事</strong>：作为玩家，我希望不用学习复杂规则，就能开始给猪洗澡。</li>
+<li><strong>功能描述</strong>：首页展示猪和简短提示，触摸猪后开始新一轮接待。</li>
+<li><strong>验收标准</strong>：<ul>
+<li>首页能看到猪和开始提示，触摸猪即可进入游戏。</li>
+<li>每轮开始时，猪恢复初始污渍和状态，上一轮评分不带入。</li>
+<li>首次操作有简短手势提示，不遮挡主要操作区域。</li>
+</ul>
+</li>
+</ul>
+<h5 id="section-8" tabindex="-1">2.1.2 环节切换</h5>
+<ul>
+<li><strong>用户故事</strong>：作为玩家，我希望自由选择泡、洗或摸猪，按自己的节奏玩。</li>
+<li><strong>功能描述</strong>：可在浸泡、清洗、戳揉之间切换，也可随时送客。</li>
+<li><strong>验收标准</strong>：<ul>
+<li>不要求按固定顺序完成各环节。</li>
+<li>切换后，猪身污渍和本轮操作记录保留。</li>
+<li>切换时猪和操作栏位置稳定，原器具退出后再展示新器具。</li>
+</ul>
+</li>
+</ul>
+<h4 id="section-9" tabindex="-1">2.2 浸泡与清洗</h4>
+<h5 id="section-10" tabindex="-1">2.2.1 浸泡裹泥</h5>
+<ul>
+<li><strong>用户故事</strong>：作为玩家，我希望控制猪浸多深，看到对应部位裹上泥。</li>
+<li><strong>功能描述</strong>：按住猪向下拖动，使其浸入盆中；松手后猪缓慢浮起。可选择厚黑泥、黑土粉、果酱、蜂蜜。</li>
+<li><strong>验收标准</strong>：<ul>
+<li>只有实际浸入的部位附着所选材料，全部浸入后全身覆盖。</li>
+<li>只换盆、不浸泡时，猪身原有污渍不变。</li>
+<li>换材料后再次浸泡，只有浸到的部位覆盖新颜色。</li>
+<li>浸泡中切换环节，猪自然浮起。</li>
+</ul>
+</li>
+</ul>
+<h5 id="section-11" tabindex="-1">2.2.2 使用道具清洗</h5>
+<ul>
+<li><strong>用户故事</strong>：作为玩家，我希望用不同工具清洗猪，感受冲洗和擦洗的区别。</li>
+<li><strong>功能描述</strong>：提供海绵、喷壶、水枪、软毛刷、硬毛刷、干擦布，以及可选的泡泡皂和吹风机。选中道具后，在猪身上按住或拖动使用。</li>
+<li><strong>验收标准</strong>：<ul>
+<li>道具跟随手指，接触猪身后出现对应效果。</li>
+<li>水枪直接冲净命中区域；喷壶和擦洗工具持续去污，留下不同清洗痕迹。</li>
+<li>泡泡皂覆盖泡沫、软化泥层；吹风机使泥层干裂，两者不直接去污。</li>
+<li>泡沫可被水枪、喷壶和吹风机去除，但不影响是否洗净及最终评分。</li>
+<li>按住到松开算一次使用，持续喷水或擦洗不会重复计次；未碰到猪不计次。</li>
+<li>已干净的区域反复清洗不重复加分，再次裹泥不重置本轮评分记录。</li>
+</ul>
+</li>
+</ul>
+<h5 id="section-12" tabindex="-1">2.2.3 查看不同部位</h5>
+<ul>
+<li><strong>用户故事</strong>：作为玩家，我希望看见背部和腹部，把猪洗干净。</li>
+<li><strong>功能描述</strong>：拖动空白处可转动视角，并提供简短操作提示。</li>
+<li><strong>验收标准</strong>：<ul>
+<li>能转到背部、腹部并使用道具清洗。</li>
+<li>转动视角不算使用道具。</li>
+<li>最后少量零碎残泥可自动带走，不要求反复寻找极小污点。</li>
+</ul>
+</li>
+</ul>
+<h4 id="section-13" tabindex="-1">2.3 动物互动</h4>
+<h5 id="section-14" tabindex="-1">2.3.1 戳揉与反馈</h5>
+<ul>
+<li><strong>用户故事</strong>：作为玩家，我希望摸摸、揉揉或拉一拉猪，看到有趣的反应。</li>
+<li><strong>功能描述</strong>：支持拍、戳、揉、抚摸和向外拉扯，猪根据操作产生身体变化与情绪反应。</li>
+<li><strong>验收标准</strong>：<ul>
+<li>各种手势能触发对应动作，拉扯或按压后身体会回弹。</li>
+<li>一次持续揉动或拉扯只在松手时计一次。</li>
+<li>猪能通过动作、表情或声音表达享受和不满。</li>
+</ul>
+</li>
+</ul>
+<h5 id="section-15" tabindex="-1">2.3.2 不满与离场</h5>
+<ul>
+<li><strong>用户故事</strong>：作为玩家，我希望猪的反应能让我理解它喜欢和不喜欢什么。</li>
+<li><strong>功能描述</strong>：不喜欢的操作先引起轻度反应，反复操作后猪会气走；保留隐藏翻盆玩法。</li>
+<li><strong>验收标准</strong>：<ul>
+<li>轻度跳开后仍可继续本轮游戏。</li>
+<li>普通排斥道具累计使用 40 次、硬毛刷或触碰屁股累计 24 次后，按既有规则触发离场。</li>
+<li>将盆翻起倒扣到猪身上时，猪直接离场，返回首页且不生成点评。</li>
+<li>隐藏翻盆玩法不在界面主动提示。</li>
+</ul>
+</li>
+</ul>
+<h4 id="section-16" tabindex="-1">2.4 送客与评价</h4>
+<h5 id="section-17" tabindex="-1">2.4.1 送客评分</h5>
+<ul>
+<li><strong>用户故事</strong>：作为玩家，我希望洗完后收到点评，知道这次服务怎么样。</li>
+<li><strong>功能描述</strong>：选择送客后，展示星级和对应的洗澡点评。</li>
+<li><strong>验收标准</strong>：<ul>
+<li>未洗净时固定一星。</li>
+<li>全程使用猪偏好的清洁方式且洗净时，获得五星。</li>
+<li>混用其他清洁道具时按既有计分表结算，洗净后最低二星。</li>
+<li>不使用泡泡皂或吹风机也能获得五星。</li>
+<li>评价与本轮结果一致，不展示内部计算分数。</li>
+</ul>
+</li>
+</ul>
+<h5 id="section-18" tabindex="-1">2.4.2 留存与再接待</h5>
+<ul>
+<li><strong>用户故事</strong>：作为玩家，我希望留下有趣的点评，或马上再玩一轮。</li>
+<li><strong>功能描述</strong>：评价页支持长按评价单保存、上滑再接待、右滑返回首页。独立分享入口另行确认。</li>
+<li><strong>验收标准</strong>：<ul>
+<li>评价单可完整查看，提供清楚的保存提示。</li>
+<li>在支持图片保存的环境中，可通过长按保存；无法确认保存结果时，不提示“保存成功”。</li>
+<li>再接待后开始新一轮，返回首页后可重新开局。</li>
+</ul>
+</li>
+</ul>
+<h3 id="section-19" tabindex="-1">3. 产品原型设计</h3>
+<h4 id="section-20" tabindex="-1">产品结构图</h4>
+<figure><button class="report-image" type="button" data-image="reports-assets-wash-pig-structure.png" aria-label="放大查看洗猪产品结构图"><img src="reports-assets-wash-pig-structure.png" alt="洗猪产品结构图" loading="lazy" decoding="async"><span class="image-zoom" aria-hidden="true">＋</span></button></figure>
+<p>结构图展示整体产品规划，其中动物切换、我的名片、任务和榜单等功能不属于本版范围。</p>
+<h4 id="section-21" tabindex="-1">3.1 首页</h4>
+<ul>
+<li><strong>布局</strong>：猪为视觉中心，配一句开始提示。</li>
+<li><strong>元素</strong>：猪、场景、开始提示。</li>
+<li><strong>交互</strong>：触摸猪开始接待。</li>
+</ul>
+<h4 id="section-22" tabindex="-1">3.2 游戏界面</h4>
+<ul>
+<li><strong>布局</strong>：上方为互动场景，底部为固定操作栏。</li>
+<li><strong>元素</strong>：猪、当前器具、环节入口、道具或材料选项、送客入口。</li>
+<li><strong>交互</strong>：直接拖动操作，按需切换环节和工具。</li>
+</ul>
+<h4 id="section-23" tabindex="-1">3.3 评价界面</h4>
+<ul>
+<li><strong>布局</strong>：突出洗澡点评单。</li>
+<li><strong>元素</strong>：星级、点评、保存提示、再接待及返回提示。</li>
+<li><strong>交互</strong>：长按保存、上滑再接待、右滑回首页。</li>
+</ul>
+<p>原型参考：<a href="reports-downloads-wash-pig-interactions.md">页面与交互清单</a>。原型用于说明页面流程，评分以本需求和既有计分表为准。</p>
+<h3 id="section-24" tabindex="-1">4. 用户体验需求</h3>
+<h4 id="section-25" tabindex="-1">4.1 易用性</h4>
+<ul>
+<li><strong>需求</strong>：常用操作直接作用在猪身上，文字提示简短易懂。</li>
+<li><strong>验收标准</strong>：从首页触摸猪即可开局；主要界面不依赖长篇说明；操作入口不遮住猪。</li>
+</ul>
+<h4 id="section-26" tabindex="-1">4.2 操作反馈</h4>
+<ul>
+<li><strong>需求</strong>：清洗、浸泡和戳揉都有及时、连续的反馈。</li>
+<li><strong>验收标准</strong>：手指移动时，道具和效果跟随；松手后停止操作；切换环节不突然跳位。静音时仍可通过画面理解结果。</li>
+</ul>
+<h4 id="section-27" tabindex="-1">4.3 手机使用</h4>
+<ul>
+<li><strong>需求</strong>：优先满足手机竖屏游玩。</li>
+<li><strong>验收标准</strong>：主要操作在一屏内完成；按钮与文字可正常点按和阅读；游戏手势不会误触页面滚动。</li>
+</ul>
+<h3 id="section-28" tabindex="-1">5. 技术埋点需求</h3>
+<h4 id="section-29" tabindex="-1">5.1 记录目标</h4>
+<p>埋点即在关键动作发生时记录一条数据，用于了解玩家是否顺利开始、喜欢哪些玩法、在哪一步离开。只记录分析所需的游戏行为，不采集姓名、手机号或触摸轨迹。</p>
+<h4 id="section-30" tabindex="-1">5.2 事件清单</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="PRD 表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>事件名称</th>
+<th>记录时机</th>
+<th>主要记录内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>首页展示 <code>home_view</code></td>
+<td>首页实际展示时</td>
+<td>进入来源</td>
+</tr>
+<tr>
+<td>开始接待 <code>round_start</code></td>
+<td>新一轮正式开始时</td>
+<td>开始方式：首页开局 / 再接待</td>
+</tr>
+<tr>
+<td>环节切换 <code>stage_change</code></td>
+<td>切换完成时</td>
+<td>原环节、新环节</td>
+</tr>
+<tr>
+<td>材料切换 <code>material_change</code></td>
+<td>新材料选中生效时</td>
+<td>原材料、新材料</td>
+</tr>
+<tr>
+<td>有效操作 <code>action_complete</code></td>
+<td>一次接触猪的操作结束时</td>
+<td>所在环节、动作、道具或材料、操作时长</td>
+</tr>
+<tr>
+<td>首次洗净 <code>pig_clean</code></td>
+<td>本轮第一次达到洗净状态时</td>
+<td>开局至洗净的游玩时长、各道具累计使用次数</td>
+</tr>
+<tr>
+<td>动物反应 <code>pig_reaction</code></td>
+<td>触发跳开或气走时</td>
+<td>反应类型、触发动作、相关累计次数</td>
+</tr>
+<tr>
+<td>结束接待 <code>round_end</code></td>
+<td>送客、气走、翻盆或主动放弃时</td>
+<td>结束原因、是否洗净、星级（无评价则留空）、游玩时长、各类操作次数</td>
+</tr>
+<tr>
+<td>评价展示 <code>review_view</code></td>
+<td>点评单实际展示时</td>
+<td>星级、点评编号</td>
+</tr>
+<tr>
+<td>保存意图 <code>review_save_intent</code></td>
+<td>识别到评价单长按保存动作时</td>
+<td>星级；仅代表保存意图</td>
+</tr>
+<tr>
+<td>游戏异常 <code>game_error</code></td>
+<td>发生影响游玩的错误时</td>
+<td>所在环节、错误类型、是否阻断游玩</td>
+</tr>
+</tbody></table></div>
+<h4 id="section-31" tabindex="-1">5.3 记录规则与验收标准</h4>
+<ul>
+<li><strong>关联方式</strong>：每条记录带上匿名访客编号、访问编号、发生时间、游戏版本和设备类型；一轮内的记录还需带同一个接待编号。</li>
+<li><strong>一次操作一条</strong>：持续喷水、揉动或拉扯，结束后只记录一次有效操作；未接触猪、转动视角和切换工具不算有效操作。</li>
+<li><strong>一轮一次结束</strong>：同一轮只记录一次结束接待；气走后不再追加送客结果，重新接待使用新编号。</li>
+<li><strong>时长口径</strong>：只累计游戏在前台可见时的游玩时间，切到其他应用的时间不计入。</li>
+<li><strong>中途退出</strong>：主动回首页记为放弃；直接关闭页面尽量记录结束。若未收到结束记录，统计时归为“结果未知”，不当作正常送客。</li>
+<li><strong>保存口径</strong>：长按仅记录保存意图，不能据此统计保存成功；未来接入可返回结果的保存或分享能力时，再补充结果事件。</li>
+<li><strong>不干扰游玩</strong>：记录失败不弹窗、不阻断游戏；补发同一条记录时使用相同事件编号，避免重复统计。</li>
+<li><strong>验收方法</strong>：分别完成正常送客、再次接待、气走和翻盆，核对事件顺序、结束原因及接待编号；持续喷水一次只能产生一条有效操作记录。</li>
+</ul>
+<h4 id="section-32" tabindex="-1">5.4 重点观察指标</h4>
+<div class="table-scroll" tabindex="0" role="region" aria-label="PRD 表格，可横向滚动"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>计算方式</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开始率</td>
+<td>开始接待的访问数 ÷ 展示首页的访问数</td>
+<td>判断开始入口是否清楚</td>
+</tr>
+<tr>
+<td>送客完成率</td>
+<td>正常送客轮数 ÷ 开始接待轮数</td>
+<td>判断用户能否完成一轮</td>
+</tr>
+<tr>
+<td>洗净率</td>
+<td>曾达到洗净的轮数 ÷ 开始接待轮数</td>
+<td>判断清洗难度是否合适</td>
+</tr>
+<tr>
+<td>再次接待率</td>
+<td>评价展示后选择再接待的轮数 ÷ 展示评价的轮数</td>
+<td>判断是否愿意继续玩</td>
+</tr>
+<tr>
+<td>平均游玩时长</td>
+<td>已记录结束的轮次总游玩时长 ÷ 对应轮数</td>
+<td>了解每轮投入时间</td>
+</tr>
+<tr>
+<td>玩法使用率</td>
+<td>使用过某玩法或道具的轮数 ÷ 开始接待轮数</td>
+<td>了解玩法偏好</td>
+</tr>
+</tbody></table></div>
+<p>各指标按同一批开始接待的轮次统计，并单独展示结果未知的轮数。先收集实际数据，再确定改进目标。</p>
+</article></div><footer class="report-footer"><a href="./#coding">返回洗猪项目</a><a href="portfolio.pdf">查看完整 PDF</a></footer></main><dialog class="image-dialog" aria-label="报告图片大图"><div class="dialog-tools"><span>图片原图</span><div><button type="button" class="dialog-zoom">原尺寸查看</button><button type="button" class="dialog-close" aria-label="关闭图片">关闭 ×</button></div></div><div class="dialog-image-scroll"><img alt=""></div></dialog><script src="reports-report.js?v=20261207-mobile1"></script></body></html>
